@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mantra Minds — Where Ancient Wisdom Meets Modern Minds</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   MANTRA MINDS — Premium Redesign
+   ═══════════════════════════════════════════════ */
+:root {
+  --saffron:   #E8720C;
+  --gold:      #F5A623;
+  --amber:     #FFB347;
+  --lotus:     #C0392B;
+  --marigold:  #FF8C00;
+  --peacock:   #1A6B8A;
+  --sage:      #5B7B5E;
+  --cream:     #FDF6EC;
+  --parchment: #F7EDD8;
+  --deep:      #1C1008;
+  --warm:      #3D2B1F;
+  --muted:     #8B7355;
+  --white:     #FFFFFF;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+body {
+  font-family:'Plus Jakarta Sans', sans-serif;
+  background: var(--cream);
+  color: var(--warm);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--saffron);
+  border-radius: 50%;
+  position: fixed; z-index: 9999;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 2px solid var(--saffron);
+  border-radius: 50%;
+  position: fixed; z-index: 9998;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+  opacity: 0.5;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  transition: all 0.4s;
+}
+nav.scrolled {
+  background: rgba(253,246,236,0.96);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 40px rgba(232,114,12,0.12);
+  border-bottom: 1px solid rgba(232,114,12,0.15);
+}
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 700;
+  color: var(--cream); text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.3s;
+}
+nav.scrolled .nav-logo { color: var(--saffron); }
+.nav-logo em { font-style: italic; color: var(--amber); }
+nav.scrolled .nav-logo em { color: var(--marigold); }
+.nav-links { display: flex; gap: 0.2rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 0.82rem; font-weight: 600;
+  padding: 0.45rem 1rem; border-radius: 30px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  transition: all 0.25s;
+}
+nav.scrolled .nav-links a { color: var(--warm); }
+.nav-links a:hover {
+  background: rgba(232,114,12,0.15);
+  color: var(--saffron);
+}
+.nav-gita {
+  background: linear-gradient(135deg, #7B2D00, #C0392B) !important;
+  color: #fff !important;
+  border: 1.5px solid rgba(255,180,80,0.4) !important;
+  box-shadow: 0 4px 16px rgba(192,57,43,0.35) !important;
+  font-weight: 700 !important;
+}
+.nav-gita:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(192,57,43,0.5) !important;
+  background: linear-gradient(135deg, #9B3800, #E04020) !important;
+}
+.nav-book {
+  background: var(--saffron) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 16px rgba(232,114,12,0.4) !important;
+}
+.nav-book:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,114,12,0.5) !important;
+}
+
+/* ── SECTIONS ── */
+section { display: none; }
+section.active { display: block; }
+#home { display: block; }
+
+/* ══════════════════════════════
+   HOME — HERO
+══════════════════════════════ */
+#home {
+  min-height: 100vh; position: relative; overflow: hidden;
+  background: var(--deep);
+}
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=1800&q=90') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.12); }
+}
+.hero-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(28,16,8,0.92) 0%,
+    rgba(50,20,5,0.78) 35%,
+    rgba(26,107,138,0.40) 70%,
+    rgba(28,16,8,0.85) 100%
+  );
+}
+/* Mandala SVG overlay */
+.hero-mandala {
+  position: absolute; right: -5%; top: 50%;
+  transform: translateY(-50%);
+  width: 65vmin; height: 65vmin;
+  opacity: 0.07;
+  animation: rotateMandala 60s linear infinite;
+}
+@keyframes rotateMandala { from { transform: translateY(-50%) rotate(0deg); } to { transform: translateY(-50%) rotate(360deg); } }
+
+/* Particle dots */
+.particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.p { position: absolute; border-radius: 50%; background: var(--gold); }
+.p1{width:3px;height:3px;top:15%;left:10%;opacity:0.6;animation:twinkle 3s ease-in-out infinite;}
+.p2{width:2px;height:2px;top:25%;left:25%;opacity:0.4;animation:twinkle 4s ease-in-out infinite 1s;}
+.p3{width:4px;height:4px;top:60%;left:8%;opacity:0.5;animation:twinkle 3.5s ease-in-out infinite 0.5s;}
+.p4{width:2px;height:2px;top:75%;left:30%;opacity:0.3;animation:twinkle 5s ease-in-out infinite 2s;}
+.p5{width:3px;height:3px;top:40%;left:45%;opacity:0.5;animation:twinkle 4s ease-in-out infinite 1.5s;}
+.p6{width:2px;height:2px;top:10%;right:25%;opacity:0.4;animation:twinkle 3s ease-in-out infinite 0.8s;}
+.p7{width:4px;height:4px;top:80%;right:15%;opacity:0.6;animation:twinkle 4.5s ease-in-out infinite 2.5s;}
+.p8{width:2px;height:2px;top:50%;right:35%;opacity:0.3;animation:twinkle 3.8s ease-in-out infinite 3s;}
+@keyframes twinkle { 0%,100%{opacity:0.2;transform:scale(1)} 50%{opacity:1;transform:scale(1.8)} }
+
+.hero-content {
+  position: relative; z-index: 10;
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 2.5rem;
+  min-height: 100vh;
+  display: flex; align-items: center;
+}
+.hero-text { max-width: 700px; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  background: rgba(232,114,12,0.15);
+  border: 1px solid rgba(232,114,12,0.4);
+  border-radius: 30px; padding: 0.5rem 1.2rem;
+  margin-bottom: 2rem;
+  animation: fadeSlideUp 0.8s ease forwards; opacity: 0; animation-delay: 0.2s;
+}
+.eyebrow-dot { width: 8px; height: 8px; background: var(--saffron); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:0.5} }
+.eyebrow-text { color: var(--amber); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; }
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+  animation: fadeSlideUp 0.9s ease forwards; opacity: 0; animation-delay: 0.4s;
+}
+.hero-title strong { font-weight: 700; }
+.hero-title .gold-word {
+  color: var(--gold);
+  font-style: italic;
+  position: relative;
+  display: inline-block;
+}
+.hero-title .gold-word::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: underlineGrow 1.5s ease forwards; animation-delay: 1.2s;
+  transform: scaleX(0); transform-origin: center;
+}
+@keyframes underlineGrow { to { transform: scaleX(1); } }
+
+.hero-sub {
+  font-size: 1.15rem; line-height: 1.75;
+  color: rgba(253,246,236,0.75);
+  max-width: 520px; margin-bottom: 2.5rem;
+  font-weight: 300;
+  animation: fadeSlideUp 1s ease forwards; opacity: 0; animation-delay: 0.6s;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  animation: fadeSlideUp 1s ease forwards; opacity: 0; animation-delay: 0.8s;
+}
+.cta-primary {
+  background: linear-gradient(135deg, var(--saffron), var(--marigold));
+  color: #fff;
+  padding: 1rem 2.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700; font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 32px rgba(232,114,12,0.45);
+  transition: all 0.35s;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: none; cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.cta-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(232,114,12,0.55);
+}
+.cta-gita {
+  background: linear-gradient(135deg, #7B2D00, #C0392B);
+  color: #FFE4B5;
+  padding: 1rem 2.4rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700; font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 32px rgba(123,45,0,0.5);
+  transition: all 0.35s;
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  border: 1.5px solid rgba(255,180,80,0.3);
+  cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.cta-gita:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(192,57,43,0.55);
+  border-color: rgba(255,180,80,0.6);
+}
+.cta-ghost {
+  color: rgba(253,246,236,0.8);
+  text-decoration: none;
+  font-weight: 600; font-size: 0.9rem;
+  padding: 1rem 1.8rem;
+  border-radius: 50px;
+  border: 1px solid rgba(253,246,236,0.25);
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  cursor: pointer; background: none; font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.cta-ghost:hover {
+  background: rgba(253,246,236,0.08);
+  border-color: rgba(253,246,236,0.5);
+  color: var(--cream);
+}
+
+/* Stats bar */
+.hero-stats {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  background: rgba(28,16,8,0.7);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(232,114,12,0.2);
+}
+.stats-inner {
+  max-width: 1400px; margin: 0 auto;
+  padding: 0 2.5rem;
+  display: flex; align-items: center;
+}
+.stat-item {
+  flex: 1; padding: 1.5rem 0;
+  text-align: center;
+  border-right: 1px solid rgba(232,114,12,0.15);
+  transition: background 0.3s;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item:hover { background: rgba(232,114,12,0.05); }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--gold); display: block; line-height: 1;
+}
+.stat-lbl { font-size: 0.7rem; color: rgba(253,246,236,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; display: block; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════
+   BHAGAVAD GITA PAGE
+══════════════════════════════ */
+#gita {
+  background: linear-gradient(180deg, #1C0A04 0%, #2D1506 50%, #1C0A04 100%);
+  min-height: 100vh; padding-top: 72px;
+  position: relative; overflow: hidden;
+}
+.gita-ornament {
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23E8720C' stroke-width='0.3' opacity='0.3'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23F5A623' stroke-width='0.2' opacity='0.2'/%3E%3Cline x1='5' y1='60' x2='115' y2='60' stroke='%23E8720C' stroke-width='0.2' opacity='0.2'/%3E%3Cline x1='60' y1='5' x2='60' y2='115' stroke='%23E8720C' stroke-width='0.2' opacity='0.2'/%3E%3C/svg%3E") repeat;
+  opacity: 0.4;
+}
+.gita-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem;
+}
+.gita-crown {
+  text-align: center; margin-bottom: 4rem;
+}
+.gita-om {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; color: var(--gold);
+  display: block; line-height: 1;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 60px rgba(245,166,35,0.5);
+  animation: omGlow 3s ease-in-out infinite;
+}
+@keyframes omGlow {
+  0%,100%{ text-shadow: 0 0 40px rgba(245,166,35,0.4); }
+  50%{ text-shadow: 0 0 80px rgba(245,166,35,0.8), 0 0 120px rgba(232,114,12,0.4); }
+}
+.gita-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: var(--cream); font-weight: 300; line-height: 1.1;
+}
+.gita-title span { color: var(--gold); font-style: italic; font-weight: 600; }
+.gita-subtitle {
+  color: rgba(253,246,236,0.5);
+  font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-top: 0.8rem;
+}
+
+/* Chapter cards */
+.gita-chapters {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem; margin-bottom: 4rem;
+}
+.chapter-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(232,114,12,0.2);
+  border-radius: 20px; padding: 2rem;
+  transition: all 0.4s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.chapter-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--saffron), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.chapter-card:hover::before { transform: scaleX(1); }
+.chapter-card:hover {
+  background: linear-gradient(135deg, rgba(232,114,12,0.1), rgba(245,166,35,0.05));
+  border-color: rgba(232,114,12,0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(232,114,12,0.1);
+}
+.chapter-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700;
+  color: rgba(245,166,35,0.2);
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.chapter-name-san {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; color: var(--gold);
+  font-style: italic; margin-bottom: 0.2rem;
+}
+.chapter-name-eng {
+  font-size: 0.85rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--saffron); margin-bottom: 0.8rem;
+}
+.chapter-verse {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-style: italic;
+  color: rgba(253,246,236,0.65); line-height: 1.7;
+  margin-bottom: 1rem; padding-left: 1rem;
+  border-left: 2px solid rgba(232,114,12,0.3);
+}
+.chapter-meaning {
+  font-size: 0.82rem; color: rgba(253,246,236,0.45); line-height: 1.6;
+}
+.chapter-badge {
+  display: inline-block; margin-top: 1rem;
+  background: rgba(232,114,12,0.15);
+  border: 1px solid rgba(232,114,12,0.3);
+  color: var(--amber); font-size: 0.7rem;
+  padding: 0.25rem 0.8rem; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700;
+}
+
+/* Featured shloka */
+.gita-featured {
+  background: linear-gradient(135deg, rgba(232,114,12,0.12), rgba(123,45,0,0.15));
+  border: 1px solid rgba(232,114,12,0.35);
+  border-radius: 28px; padding: 3.5rem;
+  text-align: center; margin-bottom: 3rem;
+  position: relative; overflow: hidden;
+}
+.gita-featured::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(232,114,12,0.08), transparent 70%);
+}
+.featured-label {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  color: #fff; font-size: 0.7rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  padding: 0.35rem 1.2rem; border-radius: 20px; margin-bottom: 2rem;
+}
+.featured-shloka {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-style: italic; color: var(--cream);
+  line-height: 1.8; margin-bottom: 1.5rem;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.featured-translation {
+  font-size: 1rem; color: var(--amber);
+  line-height: 1.7; max-width: 700px; margin: 0 auto 1.5rem;
+  font-weight: 500;
+}
+.featured-ref {
+  font-size: 0.78rem; color: rgba(253,246,236,0.4);
+  text-transform: uppercase; letter-spacing: 0.12em;
+}
+
+/* Life lessons grid */
+.gita-lessons-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; color: var(--cream); text-align: center;
+  margin-bottom: 0.5rem; font-weight: 300;
+}
+.gita-lessons-title span { color: var(--gold); font-style: italic; }
+.gita-lessons-sub { text-align: center; color: rgba(253,246,236,0.5); font-size: 0.9rem; margin-bottom: 2.5rem; letter-spacing: 0.05em; }
+.lessons-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.2rem; margin-bottom: 3rem;
+}
+.lesson-pill {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(232,114,12,0.18);
+  border-radius: 16px; padding: 1.5rem;
+  display: flex; gap: 1rem; align-items: flex-start;
+  transition: all 0.3s;
+}
+.lesson-pill:hover {
+  background: rgba(232,114,12,0.07);
+  border-color: rgba(232,114,12,0.4);
+  transform: translateX(4px);
+}
+.lesson-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 0.1rem; }
+.lesson-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--gold); margin-bottom: 0.3rem; font-weight: 600; }
+.lesson-text { font-size: 0.82rem; color: rgba(253,246,236,0.55); line-height: 1.6; }
+
+/* ══════════════════════════════
+   ABOUT
+══════════════════════════════ */
+#about { padding-top: 72px; background: var(--cream); }
+.about-hero {
+  height: 420px;
+  background: url('https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1600&q=80') center/cover no-repeat;
+  position: relative;
+}
+.about-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(28,16,8,0.5) 0%, transparent 40%, var(--cream) 100%);
+}
+.about-title-float {
+  position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; z-index: 2;
+}
+.about-title-float h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem,5vw,4.5rem);
+  color: var(--deep);
+  font-weight: 300; text-align: center;
+}
+.about-title-float h2 em { font-style: italic; color: var(--saffron); }
+
+.about-body { max-width: 1300px; margin: 0 auto; padding: 4rem 2.5rem 5rem; }
+.about-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
+.about-left {}
+.about-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--saffron); margin-bottom: 1.5rem;
+}
+.about-label::before { content: ''; width: 24px; height: 1px; background: var(--saffron); }
+.about-body-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; color: var(--deep); margin-bottom: 1.2rem;
+  font-weight: 400; line-height: 1.2;
+}
+.about-body-text h3 em { color: var(--saffron); font-style: italic; }
+.about-body-text p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; font-size: 1rem; }
+.kap-panel {
+  background: linear-gradient(135deg, #1A0A2E, #2D1B4E);
+  border-radius: 20px; padding: 1.8rem;
+  display: flex; gap: 1.2rem; align-items: center;
+  margin-top: 2rem; border: 1px solid rgba(156,111,228,0.25);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+.kap-emblem {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #7B1FA2, #9C27B0);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; color: #FFD700; font-weight: 700;
+  flex-shrink: 0; box-shadow: 0 4px 16px rgba(123,31,162,0.5);
+}
+.kap-text { color: #fff; }
+.kap-text strong { font-size: 0.95rem; display: block; margin-bottom: 0.2rem; }
+.kap-text small { font-size: 0.78rem; opacity: 0.6; }
+
+.about-right {}
+.about-img-stack { position: relative; height: 480px; }
+.about-img-1 {
+  position: absolute; top: 0; left: 0; right: 5rem;
+  height: 340px; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.about-img-1 img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-2 {
+  position: absolute; bottom: 0; right: 0; left: 5rem;
+  height: 220px; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  border: 4px solid var(--cream);
+}
+.about-img-2 img { width: 100%; height: 100%; object-fit: cover; }
+.about-quote-box {
+  background: linear-gradient(135deg, var(--saffron), var(--marigold));
+  color: #fff; border-radius: 16px; padding: 1.5rem 2rem;
+  margin-top: 2rem; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-style: italic; line-height: 1.6;
+  box-shadow: 0 12px 40px rgba(232,114,12,0.3);
+}
+.about-quote-box cite { display: block; font-style: normal; font-size: 0.78rem; font-family: 'Plus Jakarta Sans', sans-serif; opacity: 0.8; margin-top: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.atag {
+  padding: 0.4rem 1rem; border-radius: 30px;
+  font-size: 0.75rem; font-weight: 700;
+  border: 1.5px solid; transition: all 0.25s; cursor: default;
+}
+.atag:hover { transform: translateY(-2px); }
+.at1{color:var(--saffron);border-color:var(--saffron);background:rgba(232,114,12,0.06)}
+.at2{color:var(--peacock);border-color:var(--peacock);background:rgba(26,107,138,0.06)}
+.at3{color:var(--sage);border-color:var(--sage);background:rgba(91,123,94,0.06)}
+.at4{color:#7B1FA2;border-color:#7B1FA2;background:rgba(123,31,162,0.06)}
+.at5{color:var(--lotus);border-color:var(--lotus);background:rgba(192,57,43,0.06)}
+.at6{color:#4A7C59;border-color:#4A7C59;background:rgba(74,124,89,0.06)}
+
+/* ══════════════════════════════
+   PROGRAMS
+══════════════════════════════ */
+#programs { padding-top: 72px; background: var(--parchment); }
+.programs-hero {
+  height: 320px;
+  background: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1600&q=80') center/cover;
+  position: relative;
+}
+.programs-hero::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(28,16,8,0.6), var(--parchment) 100%);
+}
+.programs-body { max-width: 1350px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+.section-heading { text-align: center; margin-bottom: 3.5rem; }
+.section-tag {
+  display: inline-block;
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.15em; color: var(--saffron);
+  margin-bottom: 0.8rem;
+}
+.section-heading h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  color: var(--deep); font-weight: 400;
+}
+.section-heading h2 em { color: var(--saffron); font-style: italic; }
+.section-heading p { color: var(--muted); font-size: 1rem; margin-top: 0.5rem; }
+
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.pcard {
+  background: var(--cream); border-radius: 20px; padding: 2rem;
+  border: 1px solid rgba(232,114,12,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.35s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.pcard::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+}
+.pcard:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(232,114,12,0.12); }
+.pcard:hover::after { transform: scaleX(1); }
+.pcard-icon { font-size: 2.8rem; display: block; margin-bottom: 1.2rem; }
+.pcard h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--deep); margin-bottom: 0.6rem; }
+.pcard p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+.pcard-label {
+  display: inline-block; margin-top: 1.2rem;
+  font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0.3rem 0.9rem; border-radius: 20px; color: #fff;
+}
+
+/* ══════════════════════════════
+   BLOG
+══════════════════════════════ */
+#blog { padding-top: 72px; background: var(--cream); }
+.blog-hero-img {
+  height: 320px;
+  background: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600&q=80') center/cover;
+  position: relative;
+}
+.blog-hero-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(28,16,8,0.65), var(--cream) 100%);
+}
+.blog-body { max-width: 1300px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+.month-group { margin-bottom: 3.5rem; }
+.month-stripe {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.2rem 2rem; border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+.month-stripe-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #fff; font-weight: 600; }
+.month-stripe-text p { color: rgba(255,255,255,0.75); font-size: 0.82rem; font-weight: 500; margin-top: 0.1rem; }
+.month-n { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 700; color: rgba(255,255,255,0.15); margin-left: auto; line-height: 1; }
+.ms1{background:linear-gradient(135deg,#C85A00,#E8720C);}
+.ms2{background:linear-gradient(135deg,#1A3A6B,#1A6B8A);}
+.ms3{background:linear-gradient(135deg,#2D6A4F,#52B788);}
+.ms4{background:linear-gradient(135deg,#6B0F1A,#B91C1C);}
+.ms5{background:linear-gradient(135deg,#1E3A8A,#7C3AED);}
+.ms6{background:linear-gradient(135deg,#92400E,#D97706);}
+.brow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.bcard-new {
+  background: var(--cream); border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(232,114,12,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  transition: all 0.35s; cursor: pointer;
+}
+.bcard-new:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+.bcard-top {
+  height: 140px; display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative;
+}
+.bcard-info { padding: 1.5rem; }
+.bcard-badge { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; display: block; }
+.bcard-info h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--deep); margin-bottom: 0.5rem; line-height: 1.35; font-weight: 600; }
+.bcard-info p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+.bcard-cta {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  margin-top: 1rem; color: var(--saffron); font-size: 0.78rem;
+  font-weight: 700; text-decoration: none; transition: gap 0.2s;
+}
+.bcard-cta:hover { gap: 0.6rem; }
+
+/* ══════════════════════════════
+   RESOURCES
+══════════════════════════════ */
+#resources { padding-top: 72px; background: var(--parchment); }
+.res-hero-img {
+  height: 280px;
+  background: url('https://images.unsplash.com/photo-1543286386-713bdd548da4?w=1600&q=80') center/cover;
+  position: relative;
+}
+.res-hero-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(91,123,94,0.7), var(--parchment) 100%);
+}
+.res-body { max-width: 1300px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+.rtabs { display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.rtab-new {
+  padding: 0.7rem 1.8rem; border-radius: 30px;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  transition: all 0.3s;
+  border: 1.5px solid rgba(232,114,12,0.25);
+  background: transparent; color: var(--muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.rtab-new.on, .rtab-new:hover {
+  background: var(--saffron); color: #fff;
+  border-color: var(--saffron);
+  box-shadow: 0 6px 20px rgba(232,114,12,0.3);
+  transform: translateY(-2px);
+}
+.rpanel-new { display: none; }
+.rpanel-new.on { display: block; }
+.ig { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.ic {
+  background: var(--cream); border-radius: 16px; padding: 1.5rem;
+  border-left: 4px solid var(--saffron);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+.ic:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+.ic-ph { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--saffron); margin-bottom: 0.4rem; font-weight: 600; }
+.ic-def { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+.ic-ex { font-size: 0.8rem; color: var(--sage); margin-top: 0.5rem; font-style: italic; font-weight: 600; }
+.mg { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.mc {
+  background: var(--cream); border-radius: 16px; padding: 1.5rem;
+  border-left: 4px solid var(--peacock);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  transition: all 0.3s;
+}
+.mc:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+.mc-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--peacock); margin-bottom: 0.5rem; font-weight: 600; }
+.mc-body { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+.mc-box {
+  background: linear-gradient(135deg, #EAF4FB, #D6EAF8);
+  border-radius: 10px; padding: 0.9rem 1rem; margin-top: 0.8rem;
+  font-family: 'Courier New', monospace; font-size: 0.85rem;
+  color: var(--peacock); border-left: 3px solid var(--peacock);
+  white-space: pre-line; line-height: 1.6;
+}
+
+/* ══════════════════════════════
+   CONTACT
+══════════════════════════════ */
+#contact { padding-top: 72px; background: var(--cream); }
+.con-hero-img {
+  height: 300px;
+  background: url('https://images.unsplash.com/photo-1516627145497-ae6968895b40?w=1600&q=80') center/cover;
+  position: relative;
+}
+.con-hero-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(232,114,12,0.5), var(--cream) 100%);
+}
+.con-body { max-width: 1200px; margin: 0 auto; padding: 3rem 2.5rem 5rem; }
+.con-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; }
+.con-left h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; color: var(--deep); font-weight: 400; margin-bottom: 1rem;
+}
+.con-left h3 em { color: var(--saffron); font-style: italic; }
+.con-left p { color: var(--muted); line-height: 1.85; margin-bottom: 2rem; }
+.con-item { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+.con-ico { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+.con-ico-o { background: rgba(232,114,12,0.1); border: 1.5px solid rgba(232,114,12,0.2); }
+.con-ico-b { background: rgba(26,107,138,0.1); border: 1.5px solid rgba(26,107,138,0.2); }
+.con-ico-g { background: rgba(91,123,94,0.1); border: 1.5px solid rgba(91,123,94,0.2); }
+.con-ico-v { background: rgba(123,31,162,0.08); border: 1.5px solid rgba(123,31,162,0.15); }
+.con-item span { font-size: 0.9rem; color: var(--warm); font-weight: 500; }
+
+.con-form-wrap {
+  background: linear-gradient(135deg, var(--deep), #2D1506);
+  border-radius: 28px; padding: 3rem;
+  border: 1px solid rgba(232,114,12,0.2);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+}
+.con-form-wrap h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; color: var(--cream); margin-bottom: 2rem; font-weight: 400;
+  text-align: center;
+}
+.con-form-wrap h4 em { color: var(--gold); font-style: italic; }
+.frow { margin-bottom: 1.2rem; }
+.frow label { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(253,246,236,0.5); margin-bottom: 0.5rem; }
+.frow input, .frow textarea, .frow select {
+  width: 100%; padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(232,114,12,0.2);
+  color: var(--cream); font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.92rem; outline: none; transition: border-color 0.25s, background 0.25s;
+}
+.frow input::placeholder, .frow textarea::placeholder { color: rgba(253,246,236,0.25); }
+.frow input:focus, .frow textarea:focus, .frow select:focus {
+  border-color: var(--saffron);
+  background: rgba(232,114,12,0.08);
+}
+.frow textarea { resize: vertical; min-height: 110px; }
+.frow select option { background: var(--deep); color: var(--cream); }
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--saffron), var(--marigold));
+  color: #fff; border: none; padding: 1.1rem;
+  border-radius: 14px; font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic; cursor: pointer;
+  transition: all 0.35s;
+  box-shadow: 0 8px 30px rgba(232,114,12,0.3);
+  letter-spacing: 0.03em;
+}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(232,114,12,0.45); }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+.rainbow-bar {
+  height: 4px;
+  background: linear-gradient(90deg, #C85A00, #E8720C, #F5A623, #5B7B5E, #1A6B8A, #7B1FA2);
+}
+footer {
+  background: var(--deep);
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 700; color: var(--gold);
+  margin-bottom: 1rem; display: block;
+}
+.footer-logo em { font-style: italic; }
+.footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.footer-links a { color: rgba(253,246,236,0.45); font-size: 0.8rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+footer p { color: rgba(253,246,236,0.25); font-size: 0.78rem; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:960px) {
+  .nav-links { display: none; }
+  .about-grid, .con-grid { grid-template-columns: 1fr; }
+  .about-img-stack { height: auto; margin-top: 2rem; }
+  .about-img-1 { position: relative; right: auto; left: auto; height: 260px; }
+  .about-img-2 { display: none; }
+  .brow { grid-template-columns: 1fr; }
+  .stats-inner { flex-wrap: wrap; }
+  .stat-item { flex: 0 0 50%; border-right: none; border-bottom: 1px solid rgba(232,114,12,0.1); }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  .hero-content { padding: 0 1.5rem 14rem; }
+}
+@media(max-width:600px) {
+  .pgrid, .ig, .mg, .gita-chapters, .lessons-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="go('home')">Mantra <em>Minds</em></a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="go('home')">Home</a></li>
+      <li><a href="#" onclick="go('about')">About</a></li>
+      <li><a href="#" onclick="go('programs')">Programs</a></li>
+      <li><a href="#" onclick="go('blog')">Blog</a></li>
+      <li><a href="#" onclick="go('resources')">Resources</a></li>
+      <li><a href="#" class="nav-gita" onclick="go('gita')">📖 Bhagavad Gita</a></li>
+      <li><a href="#" class="nav-book" onclick="go('contact')">Book Now</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════ HOME ════════════════════ -->
+<section id="home" class="active">
+  <div class="hero-bg-img"></div>
+  <div class="hero-gradient"></div>
+  <!-- Mandala SVG -->
+  <svg class="hero-mandala" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#F5A623" stroke-width="0.8">
+      <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="160"/><circle cx="200" cy="200" r="130"/>
+      <circle cx="200" cy="200" r="100"/><circle cx="200" cy="200" r="70"/><circle cx="200" cy="200" r="40"/>
+      <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/>
+      <line x1="60" y1="60" x2="340" y2="340"/><line x1="340" y1="60" x2="60" y2="340"/>
+      <line x1="10" y1="110" x2="390" y2="290"/><line x1="10" y1="290" x2="390" y2="110"/>
+      <line x1="110" y1="10" x2="290" y2="390"/><line x1="290" y1="10" x2="110" y2="390"/>
+      <polygon points="200,20 380,310 20,310" stroke-width="0.5"/>
+      <polygon points="200,380 20,90 380,90" stroke-width="0.5"/>
+    </g>
+    <g fill="#F5A623" opacity="0.6">
+      <circle cx="200" cy="10" r="3"/><circle cx="200" cy="390" r="3"/>
+      <circle cx="10" cy="200" r="3"/><circle cx="390" cy="200" r="3"/>
+      <circle cx="60" cy="60" r="2.5"/><circle cx="340" cy="60" r="2.5"/>
+      <circle cx="60" cy="340" r="2.5"/><circle cx="340" cy="340" r="2.5"/>
+    </g>
+  </svg>
+  <div class="particles">
+    <div class="p p1"></div><div class="p p2"></div><div class="p p3"></div>
+    <div class="p p4"></div><div class="p p5"></div><div class="p p6"></div>
+    <div class="p p7"></div><div class="p p8"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-dot"></div>
+        <span class="eyebrow-text">K–5 Tutoring & Wellness Education</span>
+      </div>
+      <h1 class="hero-title">
+        Where <span class="gold-word">Ancient</span><br>
+        Wisdom Meets<br>
+        <strong>Modern Minds</strong>
+      </h1>
+      <p class="hero-sub">
+        Empowering young learners through science, creativity, mindfulness,
+        and community — rooted in ancient Indian wisdom and global purpose.
+      </p>
+      <div class="hero-ctas">
+        <button class="cta-primary" onclick="go('programs')">✦ Explore Programs</button>
+        <button class="cta-gita" onclick="go('gita')">📖 Bhagavad Gita</button>
+        <button class="cta-ghost" onclick="go('blog')">Read the Blog →</button>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stats-inner">
+      <div class="stat-item"><span class="stat-num">K–5</span><span class="stat-lbl">Grade Levels</span></div>
+      <div class="stat-item"><span class="stat-num">9+</span><span class="stat-lbl">Programs</span></div>
+      <div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">Blog Posts</span></div>
+      <div class="stat-item"><span class="stat-num">700+</span><span class="stat-lbl">Gita Shlokas</span></div>
+      <div class="stat-item"><span class="stat-num">∞</span><span class="stat-lbl">Curiosity</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ BHAGAVAD GITA ════════════════════ -->
+<section id="gita">
+  <div class="gita-ornament"></div>
+  <div class="gita-inner">
+    <div class="gita-crown">
+      <span class="gita-om">ॐ</span>
+      <h1 class="gita-title">The <span>Bhagavad Gita</span></h1>
+      <p class="gita-subtitle">Song of God · 700 Verses · 18 Chapters · Eternal Wisdom</p>
+    </div>
+
+    <!-- Featured Shloka -->
+    <div class="gita-featured">
+      <span class="featured-label">✦ Most Beloved Shloka</span>
+      <p class="featured-shloka">
+        "Karmanye Vadhikaraste, Ma Phaleshou Kada Chana<br>
+        Ma Karma Phala Hetur Bhurmatey Sangostva Akarmani"
+      </p>
+      <p class="featured-translation">
+        "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions. Never consider yourself the cause of the results, and never be attached to inaction."
+      </p>
+      <p class="featured-ref">Bhagavad Gita · Chapter 2, Verse 47</p>
+    </div>
+
+    <!-- Chapter Cards -->
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--cream);text-align:center;margin-bottom:2rem;font-weight:300;">The <em style="color:var(--gold);font-style:italic;">18 Chapters</em></h2>
+    <div class="gita-chapters">
+      <div class="chapter-card">
+        <div class="chapter-num">01</div>
+        <div class="chapter-name-san">Arjuna Vishada Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Arjuna's Grief</div>
+        <div class="chapter-verse">"Seeing all his kinsmen standing arrayed, Arjuna was overcome with great compassion and lamented..."</div>
+        <div class="chapter-meaning">Arjuna sees his beloved family on the opposing side and is overcome with grief, refusing to fight. The inner conflict that sparks Krishna's teaching begins here.</div>
+        <span class="chapter-badge">47 Verses · Setting the Stage</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">02</div>
+        <div class="chapter-name-san">Sankhya Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Knowledge</div>
+        <div class="chapter-verse">"The soul is never born nor dies at any time. It has not come into being, does not come into being, and will not come into being. It is unborn, eternal, ever-existing, and primeval."</div>
+        <div class="chapter-meaning">Krishna introduces the immortality of the soul, the path of Karma Yoga, and the concept of Sthitaprajna — one of steady wisdom. The foundation of the Gita.</div>
+        <span class="chapter-badge">72 Verses · Core Philosophy</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">03</div>
+        <div class="chapter-name-san">Karma Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Action</div>
+        <div class="chapter-verse">"Let right deeds be thy motive, not the fruit which comes from them. And live in action!"</div>
+        <div class="chapter-meaning">Krishna teaches that one must perform duty without desire for reward. All actions should be offerings to the divine, free from ego and attachment.</div>
+        <span class="chapter-badge">43 Verses · Right Action</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">04</div>
+        <div class="chapter-name-san">Jnana Karma Sanyasa Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Wisdom</div>
+        <div class="chapter-verse">"Whenever righteousness declines and unrighteousness rises, I manifest myself. For the protection of the good and the destruction of evil, I come into being age after age."</div>
+        <div class="chapter-meaning">Krishna reveals his divine nature and the concept of avatars. He describes the sacred fire of knowledge that burns all karmas to ash.</div>
+        <span class="chapter-badge">42 Verses · Divine Wisdom</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">06</div>
+        <div class="chapter-name-san">Dhyana Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Meditation</div>
+        <div class="chapter-verse">"Let a man lift himself by his own Self alone, let him not lower himself, for this Self alone is the friend of oneself, and this Self alone is the enemy of oneself."</div>
+        <div class="chapter-meaning">The complete science of meditation — how to sit, breathe, focus the mind, and achieve union with the Supreme Self through disciplined practice.</div>
+        <span class="chapter-badge">47 Verses · Meditation Science</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">11</div>
+        <div class="chapter-name-san">Vishwarupa Darshana Yoga</div>
+        <div class="chapter-name-eng">The Vision of the Universal Form</div>
+        <div class="chapter-verse">"I am time, the destroyer of all; I have come to consume the world..."</div>
+        <div class="chapter-meaning">Krishna reveals his magnificent, terrifying Universal Form to Arjuna — containing all of creation, past, present, and future within a single divine vision.</div>
+        <span class="chapter-badge">55 Verses · The Divine Vision</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">15</div>
+        <div class="chapter-name-san">Purushottama Yoga</div>
+        <div class="chapter-name-eng">The Yoga of the Supreme Being</div>
+        <div class="chapter-verse">"I enter every planet, and by My energy they stay in orbit. I become the moon and thereby supply the juice of life to all vegetables."</div>
+        <div class="chapter-meaning">The cosmic tree of existence, the two beings (perishable and imperishable), and the Supreme Person who transcends both. One of the most poetic chapters.</div>
+        <span class="chapter-badge">20 Verses · The Supreme</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-num">18</div>
+        <div class="chapter-name-san">Moksha Sanyasa Yoga</div>
+        <div class="chapter-name-eng">The Yoga of Liberation</div>
+        <div class="chapter-verse">"Abandon all varieties of dharma and simply surrender unto Me. I shall liberate you from all sinful reactions; do not fear."</div>
+        <div class="chapter-meaning">The final chapter — the ultimate teaching on renunciation, liberation, and the supreme secret of surrendering to the divine. The culmination of all wisdom.</div>
+        <span class="chapter-badge">78 Verses · Liberation</span>
+      </div>
+    </div>
+
+    <!-- Life Lessons -->
+    <h2 class="gita-lessons-title">Timeless <span>Teachings</span> for Modern Life</h2>
+    <p class="gita-lessons-sub">Ancient wisdom that speaks directly to today's challenges</p>
+    <div class="lessons-grid">
+      <div class="lesson-pill"><div class="lesson-icon">⚡</div><div><div class="lesson-title">Do Without Attachment</div><div class="lesson-text">Focus on your effort, not the outcome. This eliminates anxiety, perfectionism, and fear of failure.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🧘</div><div><div class="lesson-title">The Eternal Self</div><div class="lesson-text">Your true identity is beyond the body and mind. Understanding this brings unshakeable inner peace.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🔥</div><div><div class="lesson-title">Conquer the Mind</div><div class="lesson-text">The mind is the best friend and worst enemy. Master your thoughts, and you master your life.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🌊</div><div><div class="lesson-title">Change is Inevitable</div><div class="lesson-text">Nothing in the material world is permanent. Accepting impermanence liberates you from suffering.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">💡</div><div><div class="lesson-title">Knowledge Destroys Ignorance</div><div class="lesson-text">As fire reduces wood to ash, the fire of knowledge burns all karmas and brings clarity.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🤝</div><div><div class="lesson-title">Serve Without Ego</div><div class="lesson-text">True service is selfless. When you act for others without seeking reward, you align with the divine.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🌸</div><div><div class="lesson-title">Equanimity in All</div><div class="lesson-text">A wise person is the same in success and failure, in pleasure and pain, in praise and criticism.</div></div></div>
+      <div class="lesson-pill"><div class="lesson-icon">🛤️</div><div><div class="lesson-title">Your Path is Unique</div><div class="lesson-text">Better to walk imperfectly on your own path than perfectly on another's. Honor your dharma.</div></div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="cta-primary" onclick="go('home')" style="margin-right:1rem;">← Back to Home</button>
+      <button class="cta-ghost" onclick="go('about')" style="border-color:rgba(245,166,35,0.4);color:var(--amber);">Explore Our Mission →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ ABOUT ════════════════════ -->
+<section id="about">
+  <div class="about-hero">
+    <div class="about-title-float">
+      <h2>Our <em>Story</em> & Mission</h2>
+    </div>
+  </div>
+  <div class="about-body">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-label">Who We Are</div>
+        <div class="about-body-text">
+          <h3>Bridging <em>Ancient Wisdom</em> with Modern Science</h3>
+          <p>Mantra Minds is a tutoring and enrichment platform that connects K–5 students with the best of two worlds: modern STEM education and the profound wellness traditions of ancient India.</p>
+          <p>We believe every child carries a universe within them. Through Python coding, yoga, Ayurveda, mandala art, skywatching, and hands-on science — we help them discover it.</p>
+          <p>Our approach is joyful, evidence-based, and deeply rooted in community. We don't just teach content — we nurture curious, compassionate, capable human beings.</p>
+        </div>
+        <div class="tag-cloud">
+          <span class="atag at1">AI & Medicine</span>
+          <span class="atag at2">Ayurveda</span>
+          <span class="atag at3">Yoga & Mindfulness</span>
+          <span class="atag at4">Zero Hunger</span>
+          <span class="atag at5">HIYA Project</span>
+          <span class="atag at6">Python Programming</span>
+        </div>
+        <div class="kap-panel">
+          <div class="kap-emblem">Κ</div>
+          <div class="kap-text">
+            <strong>Kappa Alpha Psi Fraternity — Volunteer Partner</strong>
+            <small>Achievement through education & dedicated service to community</small>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-img-stack">
+          <div class="about-img-1">
+            <img src="https://images.unsplash.com/photo-1571210862729-78a52d3779a2?w=800&q=80" alt="Kids learning">
+          </div>
+          <div class="about-img-2">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Education">
+          </div>
+        </div>
+        <div class="about-quote-box">
+          "The mind is not a vessel to be filled, but a fire to be kindled."
+          <cite>— Plutarch</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ PROGRAMS ════════════════════ -->
+<section id="programs">
+  <div class="programs-hero"></div>
+  <div class="programs-body">
+    <div class="section-heading">
+      <div class="section-tag">✦ What We Offer</div>
+      <h2>Our <em>Enrichment</em> Programs</h2>
+      <p>Something extraordinary for every young learner</p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard"><span class="pcard-icon">📚</span><h3>K–5 Academic Tutoring</h3><p>Core subjects — Reading, Math, Science, and Writing — delivered with patience, joy, and creativity tailored to each learner.</p><span class="pcard-label" style="background:#E8720C">Core Program</span></div>
+      <div class="pcard"><span class="pcard-icon">🐍</span><h3>Python Programming</h3><p>Intro coding for young minds through fun Python projects and games. Our youngest coder was in 2nd grade!</p><span class="pcard-label" style="background:#1A6B8A">STEM</span></div>
+      <div class="pcard"><span class="pcard-icon">🌌</span><h3>Skywatching Club</h3><p>Monthly stargazing sessions teaching constellations, planets, and the deep science of space. We've identified 30+ constellations together.</p><span class="pcard-label" style="background:#2D3A8C">Science</span></div>
+      <div class="pcard"><span class="pcard-icon">🎨</span><h3>Mandala Art</h3><p>Sacred geometry meets mindfulness. Children create mandalas to develop focus, symmetry understanding, and creative expression.</p><span class="pcard-label" style="background:#9C27B0">Arts & Wellness</span></div>
+      <div class="pcard"><span class="pcard-icon">🕯️</span><h3>Candle & Soap Making</h3><p>Chemistry through crafting! Kids mix, melt, and measure to create beautiful candles and soaps — science made tactile and real.</p><span class="pcard-label" style="background:#5B7B5E">Creative STEM</span></div>
+      <div class="pcard"><span class="pcard-icon">🌾</span><h3>Zero Hunger Project</h3><p>Building global citizens who understand food systems, sustainability, and the power of community action to fight hunger.</p><span class="pcard-label" style="background:#4A7C59">Community</span></div>
+      <div class="pcard"><span class="pcard-icon">💡</span><h3>HIYA Project</h3><p>Health, Innovation, Youth Action — students design real solutions to community health challenges with guidance and mentorship.</p><span class="pcard-label" style="background:#C0392B">Innovation</span></div>
+      <div class="pcard"><span class="pcard-icon">🤝</span><h3>Kappa Alpha Psi Volunteers</h3><p>Mentorship, tutoring support, and leadership development led by KAP brothers committed to educational excellence.</p><span class="pcard-label" style="background:#4A235A">Volunteer</span></div>
+      <div class="pcard"><span class="pcard-icon">🧘</span><h3>Mindfulness & Yoga</h3><p>Age-appropriate breathing, stretching, and focus exercises inspired by ancient yogic science to build resilience and calm.</p><span class="pcard-label" style="background:#00796B">Wellness</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ BLOG ════════════════════ -->
+<section id="blog">
+  <div class="blog-hero-img"></div>
+  <div class="blog-body">
+    <div class="section-heading">
+      <div class="section-tag">✦ 6-Month Journey</div>
+      <h2>Mantra Minds <em>Blog</em></h2>
+      <p>Integrating science with ancient wellness — one post at a time</p>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms1"><div class="month-stripe-text"><h3>Month 1 — Introduction & Vision</h3><p>Setting the foundation: Integrating science with ancient wellness</p></div><div class="month-n">01</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#C85A00,#E8720C)">🌸</div><div class="bcard-info"><span class="bcard-badge" style="color:#E8720C">Month 1 · Post 1</span><h4>Welcome to Mantra Minds – Our Story, Mission & Vision</h4><p>Our journey connecting AI, medicine, and Indian wisdom traditions — and why science and spirituality speak the same language.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#E8720C,#F5A623)">🔬</div><div class="bcard-info"><span class="bcard-badge" style="color:#E8720C">Month 1 · Post 2</span><h4>Why Science Meets Tradition – Yoga, Ayurveda, AI & Modern Healthcare</h4><p>Why integrating mindfulness, ancient medicine, and AI is essential for the future of health.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms2"><div class="month-stripe-text"><h3>Month 2 — AI in Health & Wellness</h3><p>Using AI to understand human health patterns</p></div><div class="month-n">02</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#1A3A6B,#1A6B8A)">🤖</div><div class="bcard-info"><span class="bcard-badge" style="color:#1A6B8A">Month 2 · Post 1</span><h4>AI Models for Stress Monitoring – A Beginner's Python Experiment</h4><p>Heart rate data, meditation apps, and Python visualizations. Full beginner-friendly code snippets included.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#1A6B8A,#2E86C1)">📊</div><div class="bcard-info"><span class="bcard-badge" style="color:#1A6B8A">Month 2 · Post 2</span><h4>Predicting Mood with Data – Sleep, Meditation & Music Therapy</h4><p>Tracking sleep patterns, meditation minutes, and music therapy sessions — then using basic ML to find patterns.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms3"><div class="month-stripe-text"><h3>Month 3 — Yoga & Mindfulness</h3><p>Scientific analysis of ancient practices</p></div><div class="month-n">03</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#2D6A4F,#52B788)">🧠</div><div class="bcard-info"><span class="bcard-badge" style="color:#2D6A4F">Month 3 · Post 1</span><h4>Yoga & Brain Function – What the Research Really Says</h4><p>A review of peer-reviewed studies on yoga improving focus, memory consolidation, and cognitive flexibility.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#52B788,#1B7A4A)">🌬️</div><div class="bcard-info"><span class="bcard-badge" style="color:#2D6A4F">Month 3 · Post 2</span><h4>Mindfulness Experiments – Tracking Stress Before & After Meditation</h4><p>Mini-study measuring stress indicators before and after 15-minute meditation sessions with real results.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms4"><div class="month-stripe-text"><h3>Month 4 — Ayurveda & Personalized Health</h3><p>Ancient medicine meets modern science</p></div><div class="month-n">04</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#6B0F1A,#B91C1C)">🌿</div><div class="bcard-info"><span class="bcard-badge" style="color:#B91C1C">Month 4 · Post 1</span><h4>Dosha Patterns & Lifestyle – An Interactive Guide for Teens</h4><p>Understanding Vata, Pitta, and Kapha dosha patterns and how they shape lifestyle, mood, and health.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#B91C1C,#7B2D00)">💊</div><div class="bcard-info"><span class="bcard-badge" style="color:#B91C1C">Month 4 · Post 2</span><h4>AI-Driven Ayurveda Insights – Optimizing Daily Routines with Data</h4><p>Using AI to suggest optimal diets, sleep windows, and activities for your unique dosha type.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms5"><div class="month-stripe-text"><h3>Month 5 — Music Therapy & Biofeedback</h3><p>Non-traditional therapies backed by science</p></div><div class="month-n">05</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6)">🎵</div><div class="bcard-info"><span class="bcard-badge" style="color:#1E3A8A">Month 5 · Post 1</span><h4>Healing with Sound – Music Types & Their Effect on the Mind</h4><p>Experiments with binaural beats, classical ragas, and silence — measuring effects on concentration and relaxation.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#4C1D95,#7C3AED)">📡</div><div class="bcard-info"><span class="bcard-badge" style="color:#4C1D95">Month 5 · Post 2</span><h4>Mindful Listening with AI – Heart Rate & Focus Pattern Analysis</h4><p>Analyzing heart rate variability and focus metrics while listening to various sound frequencies.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+
+    <div class="month-group">
+      <div class="month-stripe ms6"><div class="month-stripe-text"><h3>Month 6 — Globalizing Ancient Wisdom</h3><p>Ancient Indian practices in the modern global context</p></div><div class="month-n">06</div></div>
+      <div class="brow">
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#92400E,#D97706)">🌍</div><div class="bcard-info"><span class="bcard-badge" style="color:#92400E">Month 6 · Post 1</span><h4>Yoga & Ayurveda Around the World – A Research-Backed Case Study</h4><p>How ancient Indian wellness has been adopted globally — from São Paulo to California — and what the data shows.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+        <div class="bcard-new"><div class="bcard-top" style="background:linear-gradient(135deg,#B45309,#F59E0B)">🔭</div><div class="bcard-info"><span class="bcard-badge" style="color:#B45309">Month 6 · Post 2</span><h4>Integrative Medicine for the Future – My Roadmap to a Medical Career</h4><p>A personal reflection on combining AI, ancient science, and modern medicine toward integrative healthcare.</p><a href="#" class="bcard-cta">Read More <span>→</span></a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ RESOURCES ════════════════════ -->
+<section id="resources">
+  <div class="res-hero-img"></div>
+  <div class="res-body">
+    <div class="section-heading">
+      <div class="section-tag">✦ Learning Tools</div>
+      <h2>Resources & <em>References</em></h2>
+      <p>Carefully curated tools to help every young learner shine</p>
+    </div>
+    <div class="rtabs">
+      <button class="rtab-new on" onclick="showTab(this,'idioms')">📖 English Idioms</button>
+      <button class="rtab-new" onclick="showTab(this,'math')">🔢 Math Tricks</button>
+    </div>
+
+    <div id="idioms" class="rpanel-new on">
+      <div class="ig">
+        <div class="ic"><div class="ic-ph">🧊 Break the ice</div><div class="ic-def">To do or say something to relieve tension in an awkward social situation.</div><div class="ic-ex">"She told a joke to break the ice at the new school."</div></div>
+        <div class="ic" style="border-color:var(--peacock)"><div class="ic-ph" style="color:var(--peacock)">🔨 Hit the nail on the head</div><div class="ic-def">To describe exactly what is causing a situation or problem.</div><div class="ic-ex">"You really hit the nail on the head with that analysis!"</div></div>
+        <div class="ic" style="border-color:var(--sage)"><div class="ic-ph" style="color:var(--sage)">💪 Bite the bullet</div><div class="ic-def">To endure a painful or unpleasant situation with courage.</div><div class="ic-ex">"I decided to bite the bullet and study all weekend."</div></div>
+        <div class="ic" style="border-color:#7B1FA2"><div class="ic-ph" style="color:#7B1FA2">🐱 Let the cat out of the bag</div><div class="ic-def">To accidentally reveal a secret or surprise.</div><div class="ic-ex">"He let the cat out of the bag about the birthday party."</div></div>
+        <div class="ic" style="border-color:var(--marigold)"><div class="ic-ph" style="color:var(--marigold)">🌧️ Under the weather</div><div class="ic-def">Feeling ill or not feeling well.</div><div class="ic-ex">"I'm feeling a bit under the weather today."</div></div>
+        <div class="ic" style="border-color:var(--lotus)"><div class="ic-ph" style="color:var(--lotus)">🌙 Burn the midnight oil</div><div class="ic-def">To work very late into the night.</div><div class="ic-ex">"She burned the midnight oil to finish her project."</div></div>
+        <div class="ic"><div class="ic-ph">🎾 The ball is in your court</div><div class="ic-def">It is now your responsibility to take action or make a decision.</div><div class="ic-ex">"I gave my answer — the ball is in your court now."</div></div>
+        <div class="ic" style="border-color:var(--peacock)"><div class="ic-ph" style="color:var(--peacock)">🫘 Spill the beans</div><div class="ic-def">To reveal secret or confidential information, often accidentally.</div><div class="ic-ex">"Come on, spill the beans — what happened?"</div></div>
+        <div class="ic" style="border-color:var(--sage)"><div class="ic-ph" style="color:var(--sage)">🐶 Barking up the wrong tree</div><div class="ic-def">Pursuing a mistaken or misguided course of action.</div><div class="ic-ex">"If you think I did it, you're barking up the wrong tree."</div></div>
+        <div class="ic" style="border-color:#7B1FA2"><div class="ic-ph" style="color:#7B1FA2">🌙 Once in a blue moon</div><div class="ic-def">Something that happens very rarely.</div><div class="ic-ex">"He only visits once in a blue moon."</div></div>
+        <div class="ic" style="border-color:var(--marigold)"><div class="ic-ph" style="color:var(--marigold)">📚 Hit the books</div><div class="ic-def">To study hard and diligently.</div><div class="ic-ex">"I need to hit the books before tomorrow's big test."</div></div>
+        <div class="ic" style="border-color:var(--lotus)"><div class="ic-ph" style="color:var(--lotus)">🌍 Best of both worlds</div><div class="ic-def">Enjoying two different advantages at the same time.</div><div class="ic-ex">"Learning at home gives me the best of both worlds."</div></div>
+      </div>
+    </div>
+
+    <div id="math" class="rpanel-new">
+      <div class="mg">
+        <div class="mc"><div class="mc-title">✖️ Multiplying by 9 – Finger Trick</div><div class="mc-body">Hold up 10 fingers. Fold down that numbered finger. Left fingers = tens digit, right fingers = ones digit.</div><div class="mc-box">9 × 7 → fold 7th finger
+Left: 6 | Right: 3
+✅ Answer: 63</div></div>
+        <div class="mc" style="border-color:var(--saffron)"><div class="mc-title" style="color:var(--saffron)">⚡ Squaring Numbers Ending in 5</div><div class="mc-body">Take the tens digit, multiply by the next number, then append 25 to the result.</div><div class="mc-box" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);color:#BF360C;border-color:var(--saffron)">35² = ?
+3 × 4 = 12, add 25
+✅ Answer: 1225</div></div>
+        <div class="mc" style="border-color:#7B1FA2"><div class="mc-title" style="color:#7B1FA2">🔢 Multiplying by 11</div><div class="mc-body">For a 2-digit number, add both digits and place the sum in the middle. If 10+, carry the 1.</div><div class="mc-box" style="background:linear-gradient(135deg,#F3E5F5,#E1BEE7);color:#4A148C;border-color:#7B1FA2">36 × 11 = ?
+3 _ 6 → 3+6 = 9
+✅ Answer: 396</div></div>
+        <div class="mc" style="border-color:var(--sage)"><div class="mc-title" style="color:var(--sage)">💡 Dividing by 5 Instantly</div><div class="mc-body">Multiply by 2 then divide by 10 (move the decimal). Much faster than traditional division!</div><div class="mc-box" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);color:#1B5E20;border-color:var(--sage)">840 ÷ 5 = ?
+840 × 2 = 1680 ÷ 10
+✅ Answer: 168</div></div>
+        <div class="mc" style="border-color:var(--lotus)"><div class="mc-title" style="color:var(--lotus)">🎯 Percentage Swap</div><div class="mc-body">X% of Y equals Y% of X. Always choose whichever is easier to calculate mentally.</div><div class="mc-box" style="background:linear-gradient(135deg,#FFEBEE,#FFCDD2);color:#B71C1C;border-color:var(--lotus)">35% of 8 = 8% of 35
+= 0.08 × 35 = 2.8
+✅ Answer: 2.8</div></div>
+        <div class="mc" style="border-color:var(--gold)"><div class="mc-title" style="color:#B8860B">🦋 Butterfly Method</div><div class="mc-body">Cross-multiply numerators with opposite denominators (butterfly wings!), add, put over the product of denominators.</div><div class="mc-box" style="background:linear-gradient(135deg,#FFFDE7,#FFF9C4);color:#827717;border-color:var(--gold)">1/3 + 1/4 = ?
+(1×4)+(1×3) = 7
+3×4 = 12 → ✅ 7/12</div></div>
+        <div class="mc"><div class="mc-title">⭕ Near-100 Multiplication</div><div class="mc-body">Find each number's distance from 100. Subtract one gap from the other number. Multiply the two gaps. Combine!</div><div class="mc-box">97 × 96 = ?
+Diffs: 3 & 4 | 96-3=93
+3×4=12 → ✅ 9312</div></div>
+        <div class="mc" style="border-color:var(--saffron)"><div class="mc-title" style="color:var(--saffron)">🌀 Cast Out Nines</div><div class="mc-body">Sum all digits until one digit. Do the same for original numbers. If they match — your answer is correct!</div><div class="mc-box" style="background:linear-gradient(135deg,#FFF3E0,#FFE0B2);color:#BF360C;border-color:var(--saffron)">36 × 24 = 864
+9→0 | 6 | 0×6=0
+8+6+4=18→0 ✅</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CONTACT ════════════════════ -->
+<section id="contact">
+  <div class="con-hero-img"></div>
+  <div class="con-body">
+    <div class="section-heading">
+      <div class="section-tag">✦ Reach Out</div>
+      <h2>Begin Your <em>Journey</em></h2>
+      <p>We'd love to hear from you — parents, students, and collaborators welcome</p>
+    </div>
+    <div class="con-grid">
+      <div class="con-left">
+        <h3>Let's <em>Connect</em></h3>
+        <p>Whether you're a parent exploring tutoring options, a volunteer with Kappa Alpha Psi, or a collaborator passionate about integrative education — we'd love to hear from you.</p>
+        <div class="con-item"><div class="con-ico con-ico-o">📧</div><span>hello@mantraminds.edu</span></div>
+        <div class="con-item"><div class="con-ico con-ico-b">📍</div><span>Serving K–5 Students Locally & Online</span></div>
+        <div class="con-item"><div class="con-ico con-ico-g">🤝</div><span>Kappa Alpha Psi Volunteer Partnership</span></div>
+        <div class="con-item"><div class="con-ico con-ico-v">🌱</div><span>Zero Hunger & HIYA Project Collaborations</span></div>
+        <div style="margin-top:2rem;padding:2rem;background:linear-gradient(135deg,rgba(232,114,12,0.08),rgba(245,166,35,0.05));border-radius:20px;border:1px solid rgba(232,114,12,0.15)">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:var(--saffron);margin-bottom:0.8rem;">"यदा यदा हि धर्मस्य..."</p>
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;">"Whenever there is a decline in righteousness and an increase in unrighteousness, at that time I manifest myself."<br><em style="font-size:0.75rem;">— Bhagavad Gita, 4.7</em></p>
+        </div>
+      </div>
+      <div class="con-form-wrap">
+        <h4>Send a <em>Message</em></h4>
+        <div class="frow"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+        <div class="frow"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+        <div class="frow">
+          <label>I'm Interested In</label>
+          <select>
+            <option>📚 K–5 Tutoring</option>
+            <option>🐍 Python Programming</option>
+            <option>🎨 Mandala Art</option>
+            <option>🕯️ Candle & Soap Making</option>
+            <option>🌌 Skywatching Club</option>
+            <option>🌾 Zero Hunger Project</option>
+            <option>💡 HIYA Project</option>
+            <option>🤝 Volunteering with KAP</option>
+            <option>🧘 Mindfulness & Yoga</option>
+            <option>📖 Bhagavad Gita Study</option>
+          </select>
+        </div>
+        <div class="frow"><label>Message</label><textarea placeholder="Tell us about your child, your interest, or how you'd like to collaborate..."></textarea></div>
+        <button class="submit-btn" onclick="this.textContent='✦ Message Sent — Thank You!';setTimeout(()=>this.textContent='Send Message →',3000)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rainbow-bar"></div>
+<footer>
+  <span class="footer-logo">Mantra <em>Minds</em></span>
+  <div class="footer-links">
+    <a href="#" onclick="go('home')">Home</a>
+    <a href="#" onclick="go('about')">About</a>
+    <a href="#" onclick="go('programs')">Programs</a>
+    <a href="#" onclick="go('blog')">Blog</a>
+    <a href="#" onclick="go('gita')">Bhagavad Gita</a>
+    <a href="#" onclick="go('resources')">Resources</a>
+    <a href="#" onclick="go('contact')">Contact</a>
+  </div>
+  <p>© 2025 Mantra Minds · K–5 Tutoring & Wellness Education · Made with Love and Ancient Wisdom</p>
+</footer>
+
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top  = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.pcard,.bcard-new,.chapter-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px'; cursor.style.height = '20px';
+    ring.style.width = '60px'; ring.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '12px'; cursor.style.height = '12px';
+    ring.style.width = '40px'; ring.style.height = '40px';
+  });
+});
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+/* ── SECTION SWITCH ── */
+function go(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Reset nav scroll state for home
+    if (id === 'home') nav.classList.remove('scrolled');
+    else nav.classList.add('scrolled');
+  }
+  return false;
+}
+
+/* ── RESOURCE TABS ── */
+function showTab(btn, id) {
+  document.querySelectorAll('.rpanel-new').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.rtab-new').forEach(t => t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* ── HOME always block ── */
+document.getElementById('home').style.display = 'block';
+</script>
+</body>
+</html>
